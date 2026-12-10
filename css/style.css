@@ -279,3 +279,91 @@ footer a {
     flex: 1 1 100%;
   }
 }
+/* =========================================================
+   Deliverable 3 additions
+   PASTE everything below at the END of css/style.css
+   (do not delete anything already in your file)
+   ========================================================= */
+
+/* ---------- Dark mode button (in the header) ---------- */
+#themeToggle {
+    background: #e67e22;
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 10px;
+}
+#themeToggle:hover { background: #cf6d17; }
+
+/* ---------- Dark mode colours ---------- */
+body.dark {
+    background: #1b2420;
+    color: #e6ece9;
+}
+body.dark header,
+body.dark footer { background: #0f1714; }
+body.dark a { color: #8cc4ef; }
+body.dark .card,
+body.dark .calculator,
+body.dark .faq-answer,
+body.dark form,
+body.dark table { background: #26322d; color: #e6ece9; }
+body.dark th { background: #2e5e4e; }
+body.dark input,
+body.dark select,
+body.dark textarea { background: #33413b; color: #ffffff; border-color: #55665e; }
+
+/* ---------- Form messages ---------- */
+.error {
+    color: #c0392b;
+    font-size: 13px;
+    display: block;
+    min-height: 16px;
+}
+.input-error { border: 2px solid #c0392b !important; }
+.form-success {
+    background: #d4edda; color: #155724;
+    padding: 10px; border-radius: 6px; margin-top: 10px;
+}
+.form-fail {
+    background: #f8d7da; color: #721c24;
+    padding: 10px; border-radius: 6px; margin-top: 10px;
+}
+
+/* ---------- Trip cost calculator ---------- */
+.calculator {
+    background: #ffffff;
+    border: 2px solid #4a90c2;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 20px 0;
+    max-width: 420px;
+}
+.calculator label { display: block; margin-top: 8px; }
+.calculator input,
+.calculator select { width: 100%; padding: 6px; margin-top: 4px; }
+#calcButton {
+    margin-top: 12px; background: #4a90c2; color: #fff;
+    border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer;
+}
+#calcResult { margin-top: 12px; line-height: 1.6; }
+
+/* ---------- FAQ accordion ---------- */
+.faq-question {
+    display: block; width: 100%; text-align: left;
+    background: #2e5e4e; color: #ffffff;
+    border: none; padding: 12px; margin-top: 6px;
+    font-size: 16px; cursor: pointer; border-radius: 6px;
+}
+.faq-question::after { content: " +"; float: right; }
+.faq-question.active::after { content: " −"; }
+.faq-answer {
+    display: none;
+    background: #f4f8f6;
+    padding: 10px 12px;
+    border-left: 4px solid #e67e22;
+}
+.faq-answer.open { display: block; }
