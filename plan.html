@@ -30,34 +30,99 @@
     <section class="two-col">
       <div class="col-half">
         <h2>Trip Enquiry Form</h2>
-        <form action="#" method="post">
-          <div class="form-group">
-            <label for="visitor-name">Full Name *</label>
-            <input type="text" id="visitor-name" name="visitor-name" placeholder="Enter your full name" required>
-          </div>
+   <!-- ===================== PART 1: TRIP ENQUIRY FORM ===================== -->
+<section>
+  <h2>Trip Enquiry Form</h2>
 
-          <div class="form-group">
-            <label for="visitor-email">Email Address *</label>
-            <input type="email" id="visitor-email" name="visitor-email" placeholder="you@example.com" required>
-          </div>
+  <form id="tripForm" novalidate>
 
-          <div class="form-group">
-            <label for="travel-date">Planned Travel Date *</label>
-            <input type="date" id="travel-date" name="travel-date" required>
-          </div>
+    <label for="fullName">Full name</label>
+    <input type="text" id="fullName" name="fullName" placeholder="e.g. Ali Khan">
+    <span class="error" id="fullNameError"></span>
 
-          <div class="form-group">
-            <label for="group-size">Number of People *</label>
-            <input type="number" id="group-size" name="group-size" min="1" max="50" value="4" required>
-          </div>
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="e.g. ali@gmail.com">
+    <span class="error" id="emailError"></span>
 
-          <div class="form-group">
-            <label for="visitor-message">Your Message or Question *</label>
-            <textarea id="visitor-message" name="visitor-message" rows="4" placeholder="Ask about routes, weather, or places to visit..." required></textarea>
-          </div>
+    <label for="phone">Mobile number</label>
+    <input type="tel" id="phone" name="phone" placeholder="03001234567">
+    <span class="error" id="phoneError"></span>
 
-          <button type="submit" class="btn">Send Enquiry</button>
-        </form>
+    <label for="travelDate">Travel date</label>
+    <input type="date" id="travelDate" name="travelDate">
+    <span class="error" id="travelDateError"></span>
+
+    <label for="travellers">Number of travellers</label>
+    <input type="number" id="travellers" name="travellers" min="1" max="20" value="1">
+    <span class="error" id="travellersError"></span>
+
+    <label for="message">Message (optional)</label>
+    <textarea id="message" name="message" rows="4"
+              placeholder="Tell us what you want to see in Murree"></textarea>
+
+    <button type="submit">Send Enquiry</button>
+    <p id="formMessage"></p>
+  </form>
+</section>
+
+
+<!-- ===================== PART 2: TRIP COST CALCULATOR ===================== -->
+<section class="calculator">
+  <h2>Trip Cost Calculator</h2>
+  <p>Get a rough estimate of your trip budget.</p>
+
+  <label for="calcNights">Number of nights</label>
+  <input type="number" id="calcNights" min="1" value="2">
+
+  <label for="calcPeople">Number of travellers</label>
+  <input type="number" id="calcPeople" min="1" value="2">
+
+  <label for="calcHotel">Hotel type (per room, per night)</label>
+  <select id="calcHotel">
+    <option value="4000">Budget guest house – Rs 4,000</option>
+    <option value="9000">Standard hotel – Rs 9,000</option>
+    <option value="20000">Luxury resort – Rs 20,000</option>
+  </select>
+
+  <label for="calcTransport">Transport from Islamabad (per person, return)</label>
+  <select id="calcTransport">
+    <option value="1500">Public coach – Rs 1,500</option>
+    <option value="4000">Shared car – Rs 4,000</option>
+    <option value="8000">Private car – Rs 8,000</option>
+  </select>
+
+  <button type="button" id="calcButton">Calculate</button>
+  <div id="calcResult"></div>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+
+  <button class="faq-question" type="button">What is the best time to visit Murree?</button>
+  <div class="faq-answer">
+    <p>May to September for cool summer weather, and December to February
+       if you want to see snow.</p>
+  </div>
+
+  <button class="faq-question" type="button">How far is Murree from Islamabad?</button>
+  <div class="faq-answer">
+    <p>About 60 km. It takes roughly 1 to 1.5 hours by road using the
+       Murree Expressway.</p>
+  </div>
+
+  <button class="faq-question" type="button">Is it safe to travel in heavy snowfall?</button>
+  <div class="faq-answer">
+    <p>Always check the weather and the official travel advisory before
+       you leave. Avoid travelling when roads are closed, and carry warm
+       clothes, food and a full fuel tank.</p>
+  </div>
+
+  <button class="faq-question" type="button">Do I need to book a hotel in advance?</button>
+  <div class="faq-answer">
+    <p>Yes, especially on weekends, public holidays and in the snow season,
+       when hotels fill up quickly.</p>
+  </div>
+</section>
       </div>
 
       <div class="col-half">
@@ -85,23 +150,7 @@
       </div>
     </section>
 
-    <section>
-      <h2>Frequently Asked Questions (FAQ)</h2>
-      <div class="faq-item">
-        <h3>1. What is the best time of year to visit Murree?</h3>
-        <p>April to October offers pleasant green weather for families and hikers, while late December to February is best for experiencing snowfall.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>2. How long does it take to reach Murree from Islamabad?</h3>
-        <p>Via the Murree Expressway (E-75), the 60 km drive usually takes between 1.5 and 2 hours depending on traffic and weather conditions.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>3. Is Murree safe for student group trips?</h3>
-        <p>Yes, Murree is a popular destination for university trips. Stick to main tourist spots, check weather advisories in advance, and keep emergency contacts handy.</p>
-      </div>
-    </section>
+    
   </main>
 
   <footer>
