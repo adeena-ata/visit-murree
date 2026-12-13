@@ -1,86 +1,3 @@
-adeena-ata
-visit-murree
-Repository navigation
-Code
-Issues
-Pull requests
-Actions
-Projects
-Wiki
-Security and quality
-Insights
-Settings
-Files
-Go to file
-t
-T
-css
-images
-wireframes
-README.md
-about.html
-gallery.html
-index.html
-places.html
-plan.html
-script.js
-sitemap.png
-travel.html
-visit-murree
-/
-script.js
-in
-main
-
-Edit
-
-Preview
-Indent mode
-
-Spaces
-Indent size
-
-2
-Line wrap mode
-
-No wrap
-Editing script.js file contents
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
 /* =========================================================
    Visit Murree - script.js
    Group: Byte Voyagers   |   CSC-114 ICT Project, Deliverable 3
@@ -117,4 +34,203 @@ try {
 }
 
 if (savedTheme === "dark") {
-Use Control + Shift + m to toggle the tab key moving focus. Alternatively, use esc then tab to move to the next interactive element on the page.
+    document.body.classList.add("dark");
+}
+
+function updateThemeButtonText() {
+    if (!themeButton) return;
+    if (document.body.classList.contains("dark")) {
+        themeButton.textContent = "☀ Light mode";
+    } else {
+        themeButton.textContent = "🌙 Dark mode";
+    }
+}
+
+if (themeButton) {
+    updateThemeButtonText();
+
+    themeButton.addEventListener("click", function () {
+        document.body.classList.toggle("dark");   // switch on/off
+        updateThemeButtonText();
+
+        // Save the new choice
+        try {
+            if (document.body.classList.contains("dark")) {
+                localStorage.setItem("murreeTheme", "dark");
+            } else {
+                localStorage.setItem("murreeTheme", "light");
+            }
+        } catch (e) {
+            // storage not allowed: dark mode still works on this page
+        }
+    });
+}
+
+
+/* ---------------------------------------------------------
+   FEATURE 2: TRIP ENQUIRY FORM VALIDATION
+   When the user presses Submit, we check every field.
+   If something is wrong, a red message appears under that
+   field and the form is NOT sent.
+   --------------------------------------------------------- */
+var tripForm = document.getElementById("tripForm");
+
+// Small helper: show a message under a field
+function showError(fieldId, message) {
+    var field = document.getElementById(fieldId);
+    var errorBox = document.getElementById(fieldId + "Error");
+    if (errorBox) errorBox.textContent = message;
+    if (field) {
+        if (message === "") {
+            field.classList.remove("input-error");
+        } else {
+            field.classList.add("input-error");
+        }
+    }
+}
+
+if (tripForm) {
+    tripForm.addEventListener("submit", function (event) {
+        event.preventDefault();      // stop the page from reloading
+        var isValid = true;          // we assume OK until a check fails
+
+        // --- Name: at least 3 letters, only letters and spaces
+        var name = document.getElementById("fullName").value.trim();
+        var namePattern = /^[A-Za-z ]{3,}$/;
+        if (name === "") {
+            showError("fullName", "Please enter your name.");
+            isValid = false;
+        } else if (!namePattern.test(name)) {
+            showError("fullName", "Name should have at least 3 letters and no numbers.");
+            isValid = false;
+        } else {
+            showError("fullName", "");
+        }
+
+        // --- Email: must look like something@something.something
+        var email = document.getElementById("email").value.trim();
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email === "") {
+            showError("email", "Please enter your email.");
+            isValid = false;
+        } else if (!emailPattern.test(email)) {
+            showError("email", "Please enter a valid email, e.g. ali@gmail.com");
+            isValid = false;
+        } else {
+            showError("email", "");
+        }
+
+        // --- Phone: Pakistani mobile, 11 digits starting with 03
+        var phone = document.getElementById("phone").value.trim();
+        var phonePattern = /^03[0-9]{9}$/;
+        if (!phonePattern.test(phone)) {
+            showError("phone", "Enter an 11-digit mobile number starting with 03.");
+            isValid = false;
+        } else {
+            showError("phone", "");
+        }
+
+        // --- Travel date: must be today or later
+        var dateValue = document.getElementById("travelDate").value;
+        if (dateValue === "") {
+            showError("travelDate", "Please choose your travel date.");
+            isValid = false;
+        } else {
+            var chosen = new Date(dateValue + "T00:00:00");
+            var today = new Date();
+            today.setHours(0, 0, 0, 0);
+            if (chosen < today) {
+                showError("travelDate", "The travel date cannot be in the past.");
+                isValid = false;
+            } else {
+                showError("travelDate", "");
+            }
+        }
+
+        // --- Number of travellers: 1 to 20
+        var people = Number(document.getElementById("travellers").value);
+        if (!(people >= 1 && people <= 20)) {
+            showError("travellers", "Number of travellers must be between 1 and 20.");
+            isValid = false;
+        } else {
+            showError("travellers", "");
+        }
+
+        // --- Show the result
+        var formMessage = document.getElementById("formMessage");
+        if (isValid) {
+            formMessage.textContent = "Thank you, " + name +
+                "! Your trip enquiry has been received. We will email you soon.";
+            formMessage.className = "form-success";
+            tripForm.reset();
+        } else {
+            formMessage.textContent = "Please correct the fields marked in red.";
+            formMessage.className = "form-fail";
+        }
+    });
+}
+
+
+/* ---------------------------------------------------------
+   FEATURE 3: TRIP COST CALCULATOR
+   The user picks nights, travellers, hotel type and
+   transport. We multiply and show an estimated total.
+   (Prices are rough examples for the demo.)
+   --------------------------------------------------------- */
+var calcButton = document.getElementById("calcButton");
+
+if (calcButton) {
+    calcButton.addEventListener("click", function () {
+        var nights = Number(document.getElementById("calcNights").value);
+        var people = Number(document.getElementById("calcPeople").value);
+        var hotelPerNight = Number(document.getElementById("calcHotel").value);
+        var transportPerPerson = Number(document.getElementById("calcTransport").value);
+        var result = document.getElementById("calcResult");
+
+        if (!(nights >= 1) || !(people >= 1)) {
+            result.textContent = "Please enter at least 1 night and 1 traveller.";
+            return;
+        }
+
+        // One room for every 2 people (rounded up)
+        var rooms = Math.ceil(people / 2);
+        var hotelCost = hotelPerNight * rooms * nights;
+        var foodCost = 1500 * people * nights;          // Rs 1500 per person per day
+        var transportCost = transportPerPerson * people;
+        var total = hotelCost + foodCost + transportCost;
+
+        result.innerHTML =
+            "Hotel: Rs " + hotelCost.toLocaleString() + "<br>" +
+            "Food: Rs " + foodCost.toLocaleString() + "<br>" +
+            "Transport: Rs " + transportCost.toLocaleString() + "<br>" +
+            "<strong>Estimated total: Rs " + total.toLocaleString() + "</strong>";
+    });
+}
+
+
+/* ---------------------------------------------------------
+   FEATURE 4: FAQ ACCORDION
+   Each question is a button with class "faq-question".
+   Clicking it opens its answer (the next element) and
+   closes the others.
+   --------------------------------------------------------- */
+var questions = document.querySelectorAll(".faq-question");
+
+for (var i = 0; i < questions.length; i++) {
+    questions[i].addEventListener("click", function () {
+        var answer = this.nextElementSibling;
+        var isOpen = answer.classList.contains("open");
+
+        // close all answers first
+        for (var j = 0; j < questions.length; j++) {
+            questions[j].nextElementSibling.classList.remove("open");
+            questions[j].classList.remove("active");
+        }
+
+        // then open this one (if it was closed)
+        if (!isOpen) {
+            answer.classList.add("open");
+            this.classList.add("active");
+        }
+    });
+}
