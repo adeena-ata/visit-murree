@@ -129,24 +129,34 @@
         <h2>Trip Cost Estimator</h2>
         <p>Estimate your approximate budget for a family or student group trip (PKR):</p>
         <form>
-          <div class="form-group">
-            <label for="calc-people">Number of Travellers</label>
-            <input type="number" id="calc-people" name="calc-people" min="1" value="4">
-          </div>
+         <div class="form-group">
+    <label for="calcPeople">Number of Travellers</label>
+    <input type="number" id="calcPeople" name="calcPeople" min="1" value="4">
+</div>
 
-          <div class="form-group">
-            <label for="calc-days">Number of Days</label>
-            <input type="number" id="calc-days" name="calc-days" min="1" value="2">
-          </div>
+<div class="form-group">
+    <label for="calcNights">Number of Nights</label>
+    <input type="number" id="calcNights" name="calcNights" min="1" value="2">
+</div>
 
-          <div class="form-group">
-            <label for="calc-hotel">Estimated Hotel Rate per Night (PKR)</label>
-            <input type="number" id="calc-hotel" name="calc-hotel" min="0" value="6000">
-          </div>
+<div class="form-group">
+    <label for="calcHotel">Estimated Hotel Rate per Night (PKR)</label>
+    <input type="number" id="calcHotel" name="calcHotel" min="0" value="6000">
+</div>
 
-          <button type="button" class="btn">Calculate Estimated Cost</button>
-        </form>
-        <p style="margin-top: 1rem;"><strong>Estimated Total:</strong> <em>Interactive calculation will be enabled in Deliverable 3 (JavaScript).</em></p>
+<div class="form-group">
+    <label for="calcTransport">Transport Cost per Person (PKR)</label>
+    <input type="number" id="calcTransport" name="calcTransport" min="0" value="1000">
+</div>
+
+<button type="button" id="calcButton" class="btn">
+    Calculate Estimated Cost
+</button>
+</form>
+
+<div id="calcResult">
+    Estimated Total will appear here.
+</div>
       </div>
     </section>
 
