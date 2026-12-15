@@ -177,18 +177,49 @@ if (tripForm) {
    transport. We multiply and show an estimated total.
    (Prices are rough examples for the demo.)
    --------------------------------------------------------- */
+/* ---------------------------------------------------------
+   FEATURE 3: TRIP COST CALCULATOR
+   The user picks nights, travellers, hotel type and
+   transport. We multiply and show an estimated total.
+   (Prices are rough examples for the demo.)
+   --------------------------------------------------------- */
 var calcButton = document.getElementById("calcButton");
 
-if (calcButton) {
-    calcButton.addEventListener("click", function () {
-        var nights = Number(document.getElementById("calcNights").value);
-        var people = Number(document.getElementById("calcPeople").value);
-        var hotelPerNight = Number(document.getElementById("calcHotel").value);
-        var transportPerPerson = Number(document.getElementById("calcTransport").value);
-        var result = document.getElementById("calcResult");
+// Helper: turn "Rs 5,000" or "5000" into the number 5000
+// (returns 0 if nothing usable is found)
+function readNumber(elementId) {
+    var element = document.getElementById(elementId);
+    if (!element) return 0;
+    var cleaned = String(element.value).replace(/[^0-9.]/g, "");
+    var number = parseFloat(cleaned);
+    return isNaN(number) ? 0 : number;
+}
 
-        if (!(nights >= 1) || !(people >= 1)) {
-            result.textContent = "Please enter at least 1 night and 1 traveller.";
+if (calcButton) {
+    calcButton.addEventListener("click", function (event) {
+        event.preventDefault();   // stops the button from submitting a form
+
+        var result = document.getElementById("calcResult");
+        if (!result) return;
+
+        var nights = readNumber("calcNights");
+        var people = readNumber("calcPeople");
+        var hotelPerNight = readNumber("calcHotel");
+        var transportPerPerson = readNumber("calcTransport");
+
+        // Nights and travellers must be whole numbers, at least 1
+        if (nights < 1 || people < 1 || nights !== Math.floor(nights) || people !== Math.floor(people)) {
+            result.textContent = "Please enter whole numbers: at least 1 night and 1 traveller.";
+            return;
+        }
+
+        // Hotel and transport must have been chosen
+        if (hotelPerNight <= 0) {
+            result.textContent = "Please select a hotel type.";
+            return;
+        }
+        if (transportPerPerson <= 0) {
+            result.textContent = "Please select a transport option.";
             return;
         }
 
@@ -200,10 +231,10 @@ if (calcButton) {
         var total = hotelCost + foodCost + transportCost;
 
         result.innerHTML =
-            "Hotel: Rs " + hotelCost.toLocaleString() + "<br>" +
-            "Food: Rs " + foodCost.toLocaleString() + "<br>" +
-            "Transport: Rs " + transportCost.toLocaleString() + "<br>" +
-            "<strong>Estimated total: Rs " + total.toLocaleString() + "</strong>";
+            "Hotel (" + rooms + " room" + (rooms > 1 ? "s" : "") + "): Rs " + hotelCost.toLocaleString("en-US") + "<br>" +
+            "Food: Rs " + foodCost.toLocaleString("en-US") + "<br>" +
+            "Transport: Rs " + transportCost.toLocaleString("en-US") + "<br>" +
+            "<strong>Estimated total: Rs " + total.toLocaleString("en-US") + "</strong>";
     });
 }
 
