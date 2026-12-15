@@ -18,7 +18,7 @@
         <li><a href="travel.html">Travel Info</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="plan.html" class="active">Plan Your Trip</a></li>
-        <button id="themeToggle" type="button">🌙 Dark mode</button>
+        <li><button id="themeToggle" type="button">🌙 Dark mode</button></li>
       </ul>
     </nav>
   </header>
@@ -29,7 +29,6 @@
 
     <section class="two-col">
       <div class="col-half">
-        <h2>Trip Enquiry Form</h2>
    <!-- ===================== PART 1: TRIP ENQUIRY FORM ===================== -->
 <section>
   <h2>Trip Enquiry Form</h2>
@@ -60,12 +59,15 @@
     <textarea id="message" name="message" rows="4"
               placeholder="Tell us what you want to see in Murree"></textarea>
 
-    <button type="submit">Send Enquiry</button>
+    <button type="submit" class="btn">Send Enquiry</button>
     <p id="formMessage"></p>
   </form>
 </section>
 
 
+      </div>
+
+      <div class="col-half">
 <!-- ===================== PART 2: TRIP COST CALCULATOR ===================== -->
 <section class="calculator">
   <h2>Trip Cost Calculator</h2>
@@ -91,7 +93,7 @@
     <option value="8000">Private car – Rs 8,000</option>
   </select>
 
-  <button type="button" id="calcButton">Calculate</button>
+  <button type="button" id="calcButton" class="btn">Calculate</button>
   <div id="calcResult"></div>
 </section>
 
@@ -123,40 +125,6 @@
        when hotels fill up quickly.</p>
   </div>
 </section>
-      </div>
-
-      <div class="col-half">
-        <h2>Trip Cost Estimator</h2>
-        <p>Estimate your approximate budget for a family or student group trip (PKR):</p>
-        <form>
-         <div class="form-group">
-    <label for="calcPeople">Number of Travellers</label>
-    <input type="number" id="calcPeople" name="calcPeople" min="1" value="4">
-</div>
-
-<div class="form-group">
-    <label for="calcNights">Number of Nights</label>
-    <input type="number" id="calcNights" name="calcNights" min="1" value="2">
-</div>
-
-<div class="form-group">
-    <label for="calcHotel">Estimated Hotel Rate per Night (PKR)</label>
-    <input type="number" id="calcHotel" name="calcHotel" min="0" value="6000">
-</div>
-
-<div class="form-group">
-    <label for="calcTransport">Transport Cost per Person (PKR)</label>
-    <input type="number" id="calcTransport" name="calcTransport" min="0" value="1000">
-</div>
-
-<button type="button" id="calcButton" class="btn">
-    Calculate Estimated Cost
-</button>
-</form>
-
-<div id="calcResult">
-    Estimated Total will appear here.
-</div>
       </div>
     </section>
 

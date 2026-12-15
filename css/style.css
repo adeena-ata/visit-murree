@@ -367,3 +367,13 @@ body.dark textarea { background: #33413b; color: #ffffff; border-color: #55665e;
     border-left: 4px solid #e67e22;
 }
 .faq-answer.open { display: block; }
+
+/* ---------- Fixes before the demo ---------- */
+/* nav: dark mode button now sits inside an <li> */
+nav li #themeToggle { margin-left: 0; }
+
+/* Travel Info table: scroll sideways inside its box on phones
+   instead of making the whole page wider than the screen */
+@media (max-width: 768px) {
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+}
