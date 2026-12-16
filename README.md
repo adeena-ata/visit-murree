@@ -14,3 +14,9 @@ A six-page website giving travel information for Murree.
 - **Adeena Ata:** JavaScript interactivity (`js/script.js`) and form validation
 - **Sumbal Ali:** Mobile responsiveness testing, live site verification, and documentation
 **Demo video (LinkedIn):** https://www.linkedin.com/posts/adeena-ata-50b944432_webdevelopment-html-css-ugcPost-7538692119989932032-QKUn/
+
+### Deliverable 3 Key Features
+- **Form Validation (`plan.html`):** Validates full name, email format, 11-digit Pakistani mobile number (`03...`), future travel date, and group size (1–20).
+- **Trip Cost Calculator:** Calculates estimated cost based on nights, travellers, accommodation type, and transport.
+- **Interactive UI:** Includes FAQ accordion toggle and persistent dark mode across all 6 pages.
+  
