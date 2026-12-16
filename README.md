@@ -7,4 +7,10 @@ A six-page website giving travel information for Murree.
 **Live Website:** https://adeena-ata.github.io/visit-murree/
 
 **Deliverable 3:** Added JavaScript (`js/script.js`): trip enquiry form validation, trip cost calculator, FAQ accordion and dark mode. Tested in Chrome, Edge and on a mobile phone, and published on GitHub Pages.
+
+
+### Team Roles (Deliverable 3)
+- **Zoha Asim:** GitHub repository management, deployment, and screenshots
+- **Adeena Ata:** JavaScript interactivity (`js/script.js`) and form validation
+- **Sumbal Ali:** Mobile responsiveness testing, live site verification, and documentation
 **Demo video (LinkedIn):** https://www.linkedin.com/posts/adeena-ata-50b944432_webdevelopment-html-css-ugcPost-7538692119989932032-QKUn/
